@@ -19,6 +19,12 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.553.0] - 2026-12-10
+
+### Fixed
+
+- (Edge) (Cloud) A device renamed in Home Assistant (for example a Zigbee2MQTT friendly name set after the first pairing) now shows its new name in the Portal instead of the name it was first filed under. A name you chose yourself in the Portal is never overwritten.
+
 ## [0.552.0] - 2026-12-10
 
 ### Fixed
@@ -72,7 +78,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Changed
 
 - (Cloud) A change of an Equipment's service hours applies from the moment it is made: earlier readings keep being judged with the hours that applied then (Azure Boards #553). Organization archive format 1.34.
-
-## [0.543.0] - 2026-12-04
-
-- Cloud only: an inspector can be given the time clock records of the Locations of their access (Azure Boards #551); no change to the add-on.
