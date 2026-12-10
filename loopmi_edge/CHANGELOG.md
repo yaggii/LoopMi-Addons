@@ -19,42 +19,60 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
-## [0.529.0] - 2026-11-25
-### Added
-- (Edge) A device made by LoopMi with several probes (the LM-DT2) now appears in LoopMi as one device per probe, "<device name> · Probe 1" and "· Probe 2", so each probe can be assigned to its own Equipment. Only devices whose manufacturer is LoopMi and whose entities end in `_probe_<n>` are split; signal strength and firmware stay with Probe 1. An LM-DT2 discovered before this version moves to the two new devices on its next reading; the old device stops reporting. Devices from any other manufacturer are unchanged. (Azure Boards #522)
+## [0.552.0] - 2026-12-10
 
-## [0.528.0] - 2026-11-23
-### Added
-- (Cloud) One-time settings code for a Location tablet (decision D9, architecture 15.11): an Owner or Admin issues six digits for one tablet; the tablet opens its settings with it once, within 10 minutes. Stored hashed, recorded with who issued it and when it was used; five wrong tries burn it; revoking the tablet clears it. New `ITabletManagementService.IssueSettingsCodeAsync` and `TryOpenSettingsAsync`. (Azure Boards #512)
-
-## [0.527.0] - 2026-11-23
-### Changed
-- (Cloud) Members may pair a phone with the LoopMi app and use it (decision D2, architecture 15.2): their phone reads and acts like the Portal for their role but receives no push - alerts still go to Owners and Admins only (15.5). New `ReceivesPushAsync` says whose phones are notified. (Azure Boards #506)
-
-## [0.526.0] - 2026-11-23
-### Changed
-- (Cloud) A Location tablet's pairing code is now 8 characters (ABCD-EFGH, no 0, 1, I or O), like the phone's, instead of a 43-character string; spaces, dashes and case do not matter when it is typed. It works once, for 5 minutes (was 15), also like the phone code. (Azure Boards #504)
-
-## [0.525.0] - 2026-11-22
-### Added
-- (Cloud) Each Location tablet remembers when it was last seen (its status poll, written at most every five minutes), so the Portal and the app show it online or offline. (Azure Boards #504)
-
-## [0.524.0] - 2026-11-22
 ### Fixed
-- (Cloud) "Create action" on an alert whose problem already has an open action now joins that action and opens it, in the Portal and in the app, instead of answering "another action is already open". (Azure Boards #503)
 
-## [0.523.0] - 2026-11-22
-### Added
-- (Cloud) A problem a Portal or app user reports by hand can carry up to three photos, like an employee's report from the tablet: each photo's type comes from its own bytes, the images are kept under the event and removed again when the report is refused. (Azure Boards #502)
+- (Edge) A plug or sensor whose entities were first seen before Home Assistant linked them to their device (a Zigbee2MQTT plug that showed up as eleven separate Devices) is now regrouped onto one Device with its Channels; the moved Channels get new identities, so Equipment assignments and monitoring flags on them need to be set again in the Portal. Option `RegroupDeviceLessEntities` (default on) switches it off.
 
-## [0.522.0] - 2026-11-20
-### Added
-- (Cloud) The Android app can show a Location's checklists for today, read only: the same due, late and on-demand list the Location tablet shows, read for the Location without a tablet. Filling in and signing stay on the tablet with the employee PIN. (Azure Boards #496)
+## [0.551.0] - 2026-12-07
 
-## [0.521.0] - 2026-11-20
 ### Added
-- (Cloud) An alert now carries the numbers behind it - the reading, its unit and time, and the acceptable range - so the Android app can draw the alert detail: the value against its range, the curve of the hours around it with the acceptable band, and the timeline of the same equipment's alerts. The alert wording is unchanged. (Azure Boards #492)
 
-## [0.520.0] - 2026-11-20
+- (Cloud) The export of an Organization carries the time clock selfies that still exist, the records of the removed ones and the photo settings, and a restore brings them back. A selfie past the retention is not restored, and the selfie of a removed Employee never comes back, even from an export made before the removal.
+
+## [0.550.0] - 2026-12-07
+
+### Fixed
+
+- (Cloud) An export of an Organization with time clock records can be restored again: the check before a restore now verifies the sealed clock-ins, clock-outs and corrections, instead of refusing them as an unknown record type.
+
+## [0.549.0] - 2026-12-06
+
 ### Added
-- (Cloud) The Android app can now do more than read alerts, safely: after the unlock it exchanges its device credential for a 10-minute app token that works only on a fixed list of app routes, each marked read, act or sensitive. Every request checks the phone again, so a revoked phone stops at once. A platform setting can later demand a full sign-in for sensitive or acting routes; it is off. The first app routes are the person's own Operational alerts choice. (Azure Boards #488)
+
+- (Cloud) Each phone keeps what Google Play Integrity and the Android key attestation last said about it (verdict and time), for the Portal and for enforcing them; the integrity checks can read whose a pairing code is before it is redeemed, and whether a user belongs to the Play review Organization (exempt) (Azure Boards #564).
+
+## [0.548.0] - 2026-12-06
+
+### Added
+
+- (Cloud) The phone's credential is replaced each time it gets an app token: the old one works once more for 2 minutes (a lost answer) and is then retired; a replaced credential used again disconnects the phone for safety (reason kept, the person e-mailed in their language). Every revoke keeps its reason (Azure Boards #563).
+
+## [0.547.0] - 2026-12-06
+
+### Added
+
+- (Cloud) Location tablets paired in the app hold a signing key of their own: the tablet pairing exchange and a one-time registration store its public key, so a copied tablet credential of an app tablet is useless without the tablet; browser tablets are unchanged (architecture 15.11, Azure Boards #562).
+
+## [0.546.0] - 2026-12-06
+
+### Added
+
+- (Cloud) Requests tied to the phone: a paired phone can hold a signing key of its own (EC P-256, Android Keystore); pairing and a one-time registration store its public key, and the app token is bound to it (claim `cnf.jkt`), so a copied credential or app token is useless without the phone (architecture 15.9 (4), Azure Boards #561).
+
+## [0.545.0] - 2026-12-05
+
+### Changed
+
+- (Cloud) A change of an Equipment's temperature limits applies from the moment it is made: reports keep judging earlier readings with the limits that applied then (Azure Boards #554). Organization archive format 1.35.
+
+## [0.544.0] - 2026-12-05
+
+### Changed
+
+- (Cloud) A change of an Equipment's service hours applies from the moment it is made: earlier readings keep being judged with the hours that applied then (Azure Boards #553). Organization archive format 1.34.
+
+## [0.543.0] - 2026-12-04
+
+- Cloud only: an inspector can be given the time clock records of the Locations of their access (Azure Boards #551); no change to the add-on.
