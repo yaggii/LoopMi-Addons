@@ -19,6 +19,12 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.554.0] - 2026-12-11
+
+### Fixed
+
+- (Edge) (Cloud) When a plug or sensor is regrouped onto its Home Assistant device, the single-channel Devices it was first filed as are cleaned up on their own: a Channel that never reported anything and is not monitored is removed, and a Device left with no Channel and no Equipment goes with it. Anything with readings, monitoring or Equipment stays.
+
 ## [0.553.0] - 2026-12-10
 
 ### Fixed
@@ -72,9 +78,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Changed
 
 - (Cloud) A change of an Equipment's temperature limits applies from the moment it is made: reports keep judging earlier readings with the limits that applied then (Azure Boards #554). Organization archive format 1.35.
-
-## [0.544.0] - 2026-12-05
-
-### Changed
-
-- (Cloud) A change of an Equipment's service hours applies from the moment it is made: earlier readings keep being judged with the hours that applied then (Azure Boards #553). Organization archive format 1.34.
