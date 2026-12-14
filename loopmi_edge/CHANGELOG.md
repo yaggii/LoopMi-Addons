@@ -19,6 +19,36 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.558.0] - 2026-12-14
+
+### Fixed
+
+- (Cloud) Door charts no longer show "0 openings" for days on which nothing was received from the equipment: those days are left blank, and a door left open when the equipment fell silent is counted only up to an hour after its last reading.
+- (Cloud) On a phone the Portal's top bar shows the logo without the title, which wrapped over the page.
+
+## [0.557.0] - 2026-12-14
+
+### Changed
+
+- (Cloud) Compressor efficiency: a new short cycling warning judges each fridge against its own run length - a typical run under a third of its normal (learned from its own days), or under 3 minutes, on 3 of the last 5 days. How often it starts no longer matters, so a heavily used fridge is not warned about (#569).
+
+### Removed
+
+- (Cloud) The "more starts than usual without more running time" warning is no longer raised; warnings already stored stay in the report.
+
+## [0.556.0] - 2026-12-14
+
+### Added
+
+- (Cloud) Email notifications can be switched off for an Owner or Admin, all of them or one kind at a time (alerts, summaries, the Energy report, assigned actions, module notices). App notifications are not affected; sign-in, security and inspector emails are always sent (Azure Boards #566).
+- (Cloud) The Members page shows and changes these settings, with the history of who changed what and when (#567). The account menu links to your own settings and email notifications (#568).
+
+## [0.555.0] - 2026-12-11
+
+### Fixed
+
+- (Cloud) The cycle count of a compressor that rested over midnight no longer drops its first run of the day: the resting reading from the evening before now counts, so a fridge that ran at 01:40 and 07:02 shows 2 finished cycles instead of 1.
+
 ## [0.554.0] - 2026-12-11
 
 ### Fixed
@@ -54,27 +84,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Added
 
 - (Cloud) Each phone keeps what Google Play Integrity and the Android key attestation last said about it (verdict and time), for the Portal and for enforcing them; the integrity checks can read whose a pairing code is before it is redeemed, and whether a user belongs to the Play review Organization (exempt) (Azure Boards #564).
-
-## [0.548.0] - 2026-12-06
-
-### Added
-
-- (Cloud) The phone's credential is replaced each time it gets an app token: the old one works once more for 2 minutes (a lost answer) and is then retired; a replaced credential used again disconnects the phone for safety (reason kept, the person e-mailed in their language). Every revoke keeps its reason (Azure Boards #563).
-
-## [0.547.0] - 2026-12-06
-
-### Added
-
-- (Cloud) Location tablets paired in the app hold a signing key of their own: the tablet pairing exchange and a one-time registration store its public key, so a copied tablet credential of an app tablet is useless without the tablet; browser tablets are unchanged (architecture 15.11, Azure Boards #562).
-
-## [0.546.0] - 2026-12-06
-
-### Added
-
-- (Cloud) Requests tied to the phone: a paired phone can hold a signing key of its own (EC P-256, Android Keystore); pairing and a one-time registration store its public key, and the app token is bound to it (claim `cnf.jkt`), so a copied credential or app token is useless without the phone (architecture 15.9 (4), Azure Boards #561).
-
-## [0.545.0] - 2026-12-05
-
-### Changed
-
-- (Cloud) A change of an Equipment's temperature limits applies from the moment it is made: reports keep judging earlier readings with the limits that applied then (Azure Boards #554). Organization archive format 1.35.
