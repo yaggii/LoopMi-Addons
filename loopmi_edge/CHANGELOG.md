@@ -19,6 +19,12 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.561.0] - 2026-12-17
+
+### Changed
+
+- (Edge) An unused connection to the cloud is now kept for up to 2 minutes instead of 30 seconds. The gateway sends every 30 seconds, so the two limits raced and whether a connection was reused was random; now a connection carries about two sends and is always replaced after one minute.
+
 ## [0.560.0] - 2026-12-17
 
 ### Fixed
@@ -79,9 +85,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Fixed
 
 - (Edge) A plug or sensor whose entities were first seen before Home Assistant linked them to their device (a Zigbee2MQTT plug that showed up as eleven separate Devices) is now regrouped onto one Device with its Channels; the moved Channels get new identities, so Equipment assignments and monitoring flags on them need to be set again in the Portal. Option `RegroupDeviceLessEntities` (default on) switches it off.
-
-## [0.551.0] - 2026-12-07
-
-### Added
-
-- (Cloud) The export of an Organization carries the time clock selfies that still exist, the records of the removed ones and the photo settings, and a restore brings them back. A selfie past the retention is not restored, and the selfie of a removed Employee never comes back, even from an export made before the removal.
