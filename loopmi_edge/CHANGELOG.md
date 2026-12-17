@@ -19,6 +19,19 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.560.0] - 2026-12-17
+
+### Fixed
+
+- (Edge) When the cloud answers "busy" (429, 502, 503 or 504), the gateway tries once more after 2 seconds and then drops that connection; it also opens a new connection at least every minute. Before, one connection was kept for as long as the add-on ran, and a gateway could be refused for 10-27 minutes while the other gateways got through. The full answer, with its headers, is now in the log.
+- (Cloud) The ingestion service builds only the 13 tables it uses instead of all 115 when it starts, so it is ready sooner after each cold start.
+
+## [0.559.0] - 2026-12-15
+
+### Fixed
+
+- (Cloud) The wall tablet's status no longer waits for the compressor efficiency reports: the cards show temperatures and door status at once and the efficiency verdict joins on a later poll. The reports are computed in the background and are not lost when the tablet gives up, so the first load after a quiet night (cold start) no longer leaves the tablet on its loading screen.
+
 ## [0.558.0] - 2026-12-14
 
 ### Fixed
@@ -72,15 +85,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Added
 
 - (Cloud) The export of an Organization carries the time clock selfies that still exist, the records of the removed ones and the photo settings, and a restore brings them back. A selfie past the retention is not restored, and the selfie of a removed Employee never comes back, even from an export made before the removal.
-
-## [0.550.0] - 2026-12-07
-
-### Fixed
-
-- (Cloud) An export of an Organization with time clock records can be restored again: the check before a restore now verifies the sealed clock-ins, clock-outs and corrections, instead of refusing them as an unknown record type.
-
-## [0.549.0] - 2026-12-06
-
-### Added
-
-- (Cloud) Each phone keeps what Google Play Integrity and the Android key attestation last said about it (verdict and time), for the Portal and for enforcing them; the integrity checks can read whose a pairing code is before it is redeemed, and whether a user belongs to the Play review Organization (exempt) (Azure Boards #564).
