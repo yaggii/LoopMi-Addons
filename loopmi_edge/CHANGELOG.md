@@ -19,6 +19,12 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.562.0] - 2026-12-19
+
+### Added
+
+- (Cloud) Time clock: after three wrong PINs (or while locked out) the tablet offers to record the clock-in or clock-out without the PIN. The selfie is then mandatory, the entry is marked "No PIN" in the report, CSV, PDF and inspection pack, and the person can ask for a PIN reset, which e-mails the Owners and Admins. Organization archive format 1.39 (Azure Boards #573).
+
 ## [0.561.0] - 2026-12-17
 
 ### Changed
@@ -79,9 +85,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Fixed
 
 - (Edge) (Cloud) A device renamed in Home Assistant (for example a Zigbee2MQTT friendly name set after the first pairing) now shows its new name in the Portal instead of the name it was first filed under. A name you chose yourself in the Portal is never overwritten.
-
-## [0.552.0] - 2026-12-10
-
-### Fixed
-
-- (Edge) A plug or sensor whose entities were first seen before Home Assistant linked them to their device (a Zigbee2MQTT plug that showed up as eleven separate Devices) is now regrouped onto one Device with its Channels; the moved Channels get new identities, so Equipment assignments and monitoring flags on them need to be set again in the Portal. Option `RegroupDeviceLessEntities` (default on) switches it off.
