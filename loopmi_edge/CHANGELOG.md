@@ -19,6 +19,18 @@ file never holds more than 10 - the full history remains in git (`git log -p --
 addons/loopmi_edge/CHANGELOG.md`) for anyone who needs it. The release pipeline fails
 the build if this file ever exceeds 10 entries, so trim before tagging, not after.
 
+## [0.564.0] - 2026-12-25
+
+### Added
+
+- (Cloud) Location tablets: the app on a wall tablet now tells the Cloud which version it runs with every status refresh. **Manage tablets** in the Portal has a new **App version** column and the app's **Tablets** screen shows it under the tablet's name, so support can see what runs on each wall. A browser tablet reports none. No change for the Edge add-on.
+
+## [0.563.0] - 2026-12-21
+
+### Added
+
+- (Cloud) Time clock: an Owner or Admin can add a clock-in or clock-out the tablet never recorded (an internet failure, a forgotten clock-in), in the Portal report and in the My LoopMi app. A reason is required, the time must be in the last 30 days, and the entry must fit the person's other entries. It is marked "Added manually" with who added it and why in the report, CSV, PDF and inspection pack, has no selfie, and is sealed like every entry. Organization archive format 1.40 (Azure Boards #575).
+
 ## [0.562.0] - 2026-12-19
 
 ### Added
@@ -73,15 +85,3 @@ the build if this file ever exceeds 10 entries, so trim before tagging, not afte
 ### Fixed
 
 - (Cloud) The cycle count of a compressor that rested over midnight no longer drops its first run of the day: the resting reading from the evening before now counts, so a fridge that ran at 01:40 and 07:02 shows 2 finished cycles instead of 1.
-
-## [0.554.0] - 2026-12-11
-
-### Fixed
-
-- (Edge) (Cloud) When a plug or sensor is regrouped onto its Home Assistant device, the single-channel Devices it was first filed as are cleaned up on their own: a Channel that never reported anything and is not monitored is removed, and a Device left with no Channel and no Equipment goes with it. Anything with readings, monitoring or Equipment stays.
-
-## [0.553.0] - 2026-12-10
-
-### Fixed
-
-- (Edge) (Cloud) A device renamed in Home Assistant (for example a Zigbee2MQTT friendly name set after the first pairing) now shows its new name in the Portal instead of the name it was first filed under. A name you chose yourself in the Portal is never overwritten.
